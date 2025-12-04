@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tzoma - Inicio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+     <div class="logo">
+        <img src="logo2mx.jpeg" class="logo-icono" alt="Icono Tzoma">
+        Tzoma
+    </div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="auth-item"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 id="bienvenida-titulo">Bienvenido a Tzoma</h1>
+        <img src="logotz.jpeg" alt="Mezcal Tzoma" class="hero-image">
+        <a href="productos.html" class="btn">Ver productos</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">WhatsApp</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<!-- Modal de Verificación de Edad -->
+<div id="modal-edad" class="modal-edad" style="display: none;">
+    <div class="modal-edad-contenido">
+        <div class="modal-edad-header">
+            <h2>🔞 Verificación de Edad</h2>
+        </div>
+        <div class="modal-edad-body">
+            <div class="modal-edad-icono">
+                🥃
+            </div>
+            <h3>Bienvenido a Tzoma</h3>
+            <p>Para acceder a nuestro sitio, debes confirmar que eres mayor de edad según la legislación de tu país.</p>
+            <p><strong>El consumo excesivo de alcohol es perjudicial para la salud. Bebe con moderación.</strong></p>
+            
+            <div class="modal-edad-botones">
+                <button id="btn-mayor-edad" class="btn-edad btn-edad-si">
+                    ✅ Sí, soy mayor de edad
+                </button>
+                <button id="btn-menor-edad" class="btn-edad btn-edad-no">
+                    ❌ No soy mayor de edad
+                </button>
+            </div>
+            
+            <div class="modal-edad-advertencia">
+                <small>Al ingresar, aceptas nuestros <a href="#">Términos y Condiciones</a> y confirmas ser mayor de edad.</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ====== IMPORTACIÓN DE AUTH.JS ====== -->
+<script src="auth.js"></script>
+
+<script>
+// Sistema de Verificación de Edad - BLOQUEO COMPLETO
+document.addEventListener('DOMContentLoaded', function() {
+    const modalEdad = document.getElementById('modal-edad');
+    const btnMayorEdad = document.getElementById('btn-mayor-edad');
+    const btnMenorEdad = document.getElementById('btn-menor-edad');
+    
+    // Inicializar sesión y actualizar interfaz
+    if (typeof inicializarSesionGlobal === 'function') {
+        inicializarSesionGlobal();
+    }
+    
+    // Verificar si ya fue bloqueado previamente
+    const accesoBloqueado = localStorage.getItem('accesoBloqueado');
+    
+    if (accesoBloqueado === 'true') {
+        // Si ya estaba bloqueado, mostrar directamente la página bloqueada
+        mostrarPaginaBloqueada();
+    } else {
+        // Mostrar modal de verificación
+        setTimeout(() => {
+            modalEdad.style.display = 'flex';
+            document.body.classList.add('body-bloqueado');
+        }, 1000);
+    }
+    
+    // Evento para mayor de edad
+    btnMayorEdad.addEventListener('click', function() {
+        // Permitir acceso - limpiar cualquier bloqueo previo
+        localStorage.removeItem('accesoBloqueado');
+        modalEdad.style.display = 'none';
+        document.body.classList.remove('body-bloqueado');
+        mostrarMensajeBienvenida();
+    });
+    
+    // Evento para menor de edad - BLOQUEAR TODO
+    btnMenorEdad.addEventListener('click', function() {
+        // Guardar en localStorage que el acceso está bloqueado
+        localStorage.setItem('accesoBloqueado', 'true');
+        modalEdad.style.display = 'none';
+        document.body.classList.remove('body-bloqueado');
+        mostrarPaginaBloqueada();
+    });
+    
+    function mostrarPaginaBloqueada() {
+        // Reemplazar todo el contenido de la página
+        document.body.innerHTML = `
+            <div class="pagina-bloqueada">
+                <div class="bloqueado-contenido">
+                    <div class="bloqueado-icono">🚫</div>
+                    <h1>Acceso Restringido</h1>
+                    <p>Este sitio es exclusivamente para mayores de edad.</p>
+                    <p>El consumo de alcohol es perjudicial para la salud de los menores.</p>
+                    <div class="bloqueado-info">
+                        <p><strong>Tzoma Mezcal</strong> promueve el consumo responsable.</p>
+                        <p>Si has llegado aquí por error, puedes <a href="#" onclick="resetearAcceso()">reintentar la verificación</a>.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Agregar estilos para la página bloqueada
+        const estilosBloqueo = document.createElement('style');
+        estilosBloqueo.textContent = `
+            .pagina-bloqueada {
+                min-height: 100vh;
+                background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-family: 'Poppins', sans-serif;
+            }
+            .bloqueado-contenido {
+                text-align: center;
+                padding: 3rem;
+                max-width: 500px;
+                background: var(--gris-oscuro);
+                border-radius: 20px;
+                border: 2px solid #ef4444;
+                box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+            }
+            .bloqueado-icono {
+                font-size: 5rem;
+                margin-bottom: 1.5rem;
+                animation: pulse 2s infinite;
+            }
+            .bloqueado-contenido h1 {
+                color: #ef4444;
+                font-family: 'Cinzel', serif;
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+            .bloqueado-contenido p {
+                color: #ccc;
+                margin-bottom: 1rem;
+                line-height: 1.6;
+            }
+            .bloqueado-info {
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+            .bloqueado-info a {
+                color: var(--dorado);
+                text-decoration: none;
+                font-weight: bold;
+            }
+            .bloqueado-info a:hover {
+                text-decoration: underline;
+            }
+        `;
+        document.head.appendChild(estilosBloqueo);
+    }
+    
+    function mostrarMensajeBienvenida() {
+        const mensaje = document.createElement('div');
+        mensaje.innerHTML = `
+            <div style="
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--dorado);
+                color: var(--negro);
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+            ">🥃 ¡Bienvenido a Tzoma!</div>
+        `;
+        document.body.appendChild(mensaje);
+        
+        setTimeout(() => {
+            mensaje.remove();
+        }, 3000);
+    }
+    
+    // Función global para resetear el acceso (se llama desde el enlace)
+    window.resetearAcceso = function() {
+        localStorage.removeItem('accesoBloqueado');
+        location.reload();
+    }
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modalEdad.style.display === 'flex') {
+            e.preventDefault();
+        }
+    });
+});
+
+// Estilo para animación
+const estilo = document.createElement('style');
+estilo.textContent = `
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+`;
+document.head.appendChild(estilo);
+</script>
+
+<!-- ❄ EFECTO DE NIEVE -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const snowContainer = document.createElement("div");
+    document.body.appendChild(snowContainer);
+
+    function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+        snowflake.textContent = "❄";
+
+        const size = Math.random() * 14 + 8;
+        snowflake.style.fontSize = size + "px";
+        snowflake.style.left = Math.random() * window.innerWidth + "px";
+        snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
+        snowflake.style.opacity = Math.random() * 0.8 + 0.3;
+
+        snowContainer.appendChild(snowflake);
+
+        setTimeout(() => snowflake.remove(), 10000);
+    }
+
+    setInterval(createSnowflake, 120);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Tzoma</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Nieve -->
+    <style>
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      z-index: 9999;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(100vh) translateX(30px); }
+    }
+    
+    .admin-access {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: rgba(212,175,55,0.1);
+        border-radius: 10px;
+        text-align: center;
+        border: 1px solid rgba(212,175,55,0.2);
+    }
+    
+    .admin-access p {
+        color: #ccc;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .admin-credentials {
+        color: var(--dorado);
+        font-size: 0.8rem;
+        background: rgba(0,0,0,0.3);
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+    }
+    
+    .admin-credentials strong {
+        color: var(--dorado-brillo);
+    }
+    
+    /* BANNER LATERAL DERECHO */
+    .banner-lateral {
+        position: fixed;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        width: 140px;
+        background: var(--gris-oscuro);
+        border: 2px solid var(--dorado);
+        border-radius: 12px;
+        padding: 1rem;
+        z-index: 900;
+        box-shadow: 0 5px 20px rgba(212,175,55,0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .banner-lateral:hover {
+        transform: translateY(-50%) scale(1.05);
+    }
+    
+    .banner-producto {
+        text-align: center;
+    }
+    
+    .banner-badge {
+        background: var(--dorado);
+        color: var(--negro);
+        padding: 0.3rem 0.6rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.8rem;
+    }
+    
+    .banner-producto img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 0.8rem;
+        border: 1px solid rgba(212,175,55,0.3);
+    }
+    
+    .banner-producto h4 {
+        color: var(--dorado);
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+        font-family: 'Cinzel', serif;
+        line-height: 1.2;
+    }
+    
+    .banner-precio {
+        margin-bottom: 0.8rem;
+    }
+    
+    .precio-actual {
+        color: var(--blanco);
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+    
+    .btn-banner {
+        background: var(--dorado);
+        color: var(--negro);
+        border: none;
+        padding: 0.5rem 0.8rem;
+        border-radius: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        font-size: 0.7rem;
+        transition: 0.3s;
+    }
+    
+    .btn-banner:hover {
+        background: var(--dorado-brillo);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .banner-lateral {
+            display: none;
+        }
+    }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">Tzoma</div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- BANNER LATERAL DERECHO -->
+<div class="banner-lateral">
+    <div class="banner-producto">
+        <span class="banner-badge">conocelo</span>
+        <img src="cecyP2.jpeg" alt="cecyto " onerror="this.src='placeholder.jpg'">
+        <h4>cecyto</h4>
+        <div class="banner-precio">
+            <span class="precio-actual"></span>
+        </div>
+        <button class="btn-banner" onclick="agregarAlCarrito(1)">Cecytem Neza ll</button>
+    </div>
+</div>
+
+<section class="login">
+    <h2>Iniciar Sesión</h2>
+    <div id="mensaje-login"></div>
+    <form class="login-form" id="login-form">
+        <label>Correo electrónico:</label>
+        <input type="email" id="email-login" required>
+
+        <label>Contraseña:</label>
+        <input type="password" id="password-login" required>
+
+        <button type="submit" class="btn">Entrar</button>
+    </form>
+    <div class="registro-link">
+        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+    </div>
+    
+    <!-- Sección de acceso administrador -->
+    <div class="admin-access">
+        <p>🔧 Acceso Administrador:</p>
+        <div class="admin-credentials">
+            <strong>Email:</strong> admin@tzoma.com<br>
+            <strong>Contraseña:</strong> admin123
+        </div>
+        <p style="color: #999; font-size: 0.7rem; margin-top: 0.5rem;">
+            El acceso como administrador te permitirá gestionar pedidos y ver estadísticas
+        </p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">WhatsApp</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<script src="auth.js"></script>
+
+<script>
+// Función para agregar al carrito desde el banner
+function agregarAlCarrito(idProducto) {
+    if (typeof window.agregarAlCarrito === 'function') {
+        window.agregarAlCarrito(idProducto);
+    } else {
+        // Fallback si no está cargado carrito.js
+        alert('Producto agregado al carrito (ID: ' + idProducto + ')');
+    }
+}
+
+// Nieve JS
+document.addEventListener('DOMContentLoaded', () => {
+    const numFlakes = 50;
+    const colors = ['#FFF', '#CCF', '#AAF'];
+    for (let i = 0; i < numFlakes; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * window.innerWidth + 'px';
+        flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        flake.style.opacity = Math.random();
+        flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(flake);
+    }
+});
+</script>
+
+</body>
+</html>

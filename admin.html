@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Tzoma</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-header h1 {
+            color: var(--dorado);
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-subtitle {
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: var(--gris-oscuro);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212,175,55,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dorado);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .admin-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .pedidos-section, .productos-section, .mensajes-section {
+            background: var(--gris-oscuro);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(212,175,55,0.1);
+        }
+        
+        .section-title {
+            color: var(--dorado);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .pedidos-list, .mensajes-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .pedido-card, .mensaje-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        
+        .pedido-header, .mensaje-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pedido-id, .mensaje-id {
+            color: var(--dorado);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .pedido-fecha, .mensaje-fecha {
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+        
+        .pedido-cliente, .mensaje-cliente {
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pedido-items {
+            margin-bottom: 0.5rem;
+        }
+        
+        .pedido-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .pedido-total {
+            text-align: right;
+            font-weight: bold;
+            color: var(--dorado);
+            margin-top: 0.5rem;
+        }
+        
+        .estado-badge {
+            background: #22c55e;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .estado-pendiente {
+            background: #f59e0b;
+        }
+        
+        .estado-nuevo {
+            background: #3b82f6;
+        }
+        
+        .acciones-pedido, .acciones-mensaje {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .btn-accion {
+            padding: 0.3rem 0.6rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .btn-completar {
+            background: #22c55e;
+            color: white;
+        }
+        
+        .btn-cancelar {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-leido {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .producto-admin {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .producto-admin img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .producto-info {
+            flex: 1;
+        }
+        
+        .producto-nombre {
+            color: var(--dorado);
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+        }
+        
+        .producto-precio {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .btn-exportar {
+            background: var(--dorado);
+            color: var(--negro);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+        
+        .btn-exportar:hover {
+            background: var(--dorado-brillo);
+        }
+        
+        .vacio {
+            text-align: center;
+            color: #ccc;
+            padding: 2rem;
+        }
+        
+        .mensaje-contenido {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+        
+        .mensaje-asunto {
+            color: var(--dorado);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mensaje-texto {
+            color: #ccc;
+            line-height: 1.4;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">Tzoma</div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="auth-item"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="admin">
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1> Panel de Administración</h1>
+            <p class="admin-subtitle">Gestión de pedidos, productos y mensajes Tzoma</p>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="total-pedidos">0</div>
+                <div class="stat-label">Total de Pedidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pedidos-pendientes">0</div>
+                <div class="stat-label">Pedidos Pendientes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$<span id="ingresos-totales">0</span> MXN</div>
+                <div class="stat-label">Ingresos Totales</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="total-mensajes">0</div>
+                <div class="stat-label">Mensajes Nuevos</div>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            <div class="pedidos-section">
+                <h3 class="section-title">📦 Pedidos Recientes</h3>
+                <div class="pedidos-list" id="lista-pedidos">
+                    <!-- Los pedidos se cargarán aquí -->
+                </div>
+                <button class="btn-exportar" onclick="exportarPedidos()">📊 Exportar Reporte</button>
+            </div>
+            
+            <div class="productos-section">
+                <h3 class="section-title">🍶 Productos en Venta</h3>
+                <div class="productos-grid" id="lista-productos">
+                    <!-- Los productos se cargarán aquí -->
+                </div>
+                <button class="btn-exportar" onclick="exportarProductos()">📋 Exportar Inventario</button>
+            </div>
+        </div>
+        
+        <div class="mensajes-section" style="margin-top: 2rem;">
+            <h3 class="section-title">📨 Mensajes de Contacto</h3>
+            <div class="mensajes-list" id="lista-mensajes">
+                <!-- Los mensajes se cargarán aquí -->
+            </div>
+            <button class="btn-exportar" onclick="exportarMensajes()">📧 Exportar Mensajes</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="https://facebook.com/tzoma" target="_blank" class="social-link">Facebook</a>
+            <a href="https://instagram.com/tzoma" target="_blank" class="social-link">Instagram</a>
+            <a href="https://twitter.com/tzoma" target="_blank" class="social-link">Twitter</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<script src="auth.js"></script>
+<script src="carrito.js"></script>
+<script>
+// PROTECCIÓN DE EDAD - BLOQUEO COMPLETO
+document.addEventListener('DOMContentLoaded', function() {
+    const accesoBloqueado = localStorage.getItem('accesoBloqueado');
+    
+    if (accesoBloqueado === 'true') {
+        // Redirigir al index para mostrar página bloqueada
+        window.location.href = 'index.html';
+        return;
+    }
+    
+    // Si pasa la verificación de edad, cargar el panel de administración
+    cargarPanelAdmin();
+});
+
+// Datos de productos (los mismos que en carrito.js)
+const productos = [
+    {
+        id: 1,
+        nombre: "Mezcal Artesanal",
+        descripcion: "Elaborado con agave espadín, proceso 100% artesanal.",
+        precio: 450,
+        imagen: "mezart.WEBP"
+    },
+    {
+        id: 2,
+        nombre: "Mezcal de maguey",
+        descripcion: "Mezcal tradicional con maguey, sabor único.",
+        precio: 520,
+        imagen: "maguey.jpg"
+    },
+    {
+        id: 3,
+        nombre: "Mezcal Añejo",
+        descripcion: "Envejecido en barricas de roble, sabor suave y complejo.",
+        precio: 680,
+        imagen: "añejo.jpg"
+    },
+    {
+        id: 4,
+        nombre: "Mezcal Joven",
+        descripcion: "Mezcal sin añejamiento, conserva el sabor puro del agave.",
+        precio: 380,
+        imagen: "joven.jpg"
+    },
+    {
+        id: 5,
+        nombre: "Mezcal de mango",
+        descripcion: "Destilado con frutas de mango, sabor excepcional.",
+        precio: 850,
+        imagen: "mango.jpg"
+    },
+    {
+        id: 6,
+        nombre: "Mezcal alacran",
+        descripcion: "Mezcal fuerte, textura inigualable.",
+        precio: 550,
+        imagen: "alacran.jpg"
+    }
+];
+
+function cargarPanelAdmin() {
+    cargarEstadisticas();
+    cargarPedidos();
+    cargarProductos();
+    cargarMensajes();
+}
+
+function cargarEstadisticas() {
+    const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+    
+    // Total de pedidos
+    document.getElementById('total-pedidos').textContent = historial.length;
+    
+    // Pedidos pendientes
+    const pendientes = historial.filter(p => p.estado === 'pendiente').length;
+    document.getElementById('pedidos-pendientes').textContent = pendientes;
+    
+    // Ingresos totales
+    const ingresos = historial.reduce((total, pedido) => total + pedido.total, 0);
+    document.getElementById('ingresos-totales').textContent = ingresos.toLocaleString();
+    
+    // Mensajes nuevos (no leídos)
+    const mensajesNuevos = mensajes.filter(m => !m.leido).length;
+    document.getElementById('total-mensajes').textContent = mensajesNuevos;
+}
+
+function cargarPedidos() {
+    const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+    const listaPedidos = document.getElementById('lista-pedidos');
+    
+    if (historial.length === 0) {
+        listaPedidos.innerHTML = '<div class="vacio">No hay pedidos registrados</div>';
+        return;
+    }
+    
+    // Ordenar pedidos por fecha (más recientes primero)
+    historial.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+    
+    listaPedidos.innerHTML = historial.map(pedido => `
+        <div class="pedido-card">
+            <div class="pedido-header">
+                <div class="pedido-id">${pedido.pedido_id}</div>
+                <div class="pedido-fecha">${pedido.fecha_completa}</div>
+            </div>
+            <div class="pedido-cliente">👤 ${pedido.nombre_usuario} (${pedido.usuario})</div>
+            <div class="pedido-items">
+                ${pedido.items.map(item => `
+                    <div class="pedido-item">
+                        <span>${item.nombre} x${item.cantidad}</span>
+                        <span>$${(item.precio * item.cantidad).toLocaleString()} MXN</span>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="pedido-total">
+                Total: $${pedido.total.toLocaleString()} MXN
+                <div class="estado-badge ${pedido.estado === 'pendiente' ? 'estado-pendiente' : ''}">
+                    ${pedido.estado === 'pendiente' ? '⏳ Pendiente' : '✅ Completado'}
+                </div>
+            </div>
+            ${pedido.estado === 'pendiente' ? `
+                <div class="acciones-pedido">
+                    <button class="btn-accion btn-completar" onclick="marcarPedidoCompletado('${pedido.pedido_id}')">
+                        ✅ Completar
+                    </button>
+                    <button class="btn-accion btn-cancelar" onclick="cancelarPedido('${pedido.pedido_id}')">
+                        ❌ Cancelar
+                    </button>
+                </div>
+            ` : ''}
+        </div>
+    `).join('');
+}
+
+function cargarProductos() {
+    const listaProductos = document.getElementById('lista-productos');
+    
+    listaProductos.innerHTML = productos.map(producto => `
+        <div class="producto-admin">
+            <img src="${producto.imagen}" alt="${producto.nombre}" onerror="this.src='img/placeholder.jpg'">
+            <div class="producto-info">
+                <div class="producto-nombre">${producto.nombre}</div>
+                <div class="producto-precio">$${producto.precio.toLocaleString()} MXN</div>
+            </div>
+            <div style="color: #ccc; font-size: 0.8rem;">
+                Stock: ∞
+            </div>
+        </div>
+    `).join('');
+}
+
+function cargarMensajes() {
+    const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+    const listaMensajes = document.getElementById('lista-mensajes');
+    
+    if (mensajes.length === 0) {
+        listaMensajes.innerHTML = '<div class="vacio">No hay mensajes de contacto</div>';
+        return;
+    }
+    
+    // Ordenar mensajes por fecha (más recientes primero)
+    mensajes.sort((a, b) => new Date(b.id) - new Date(a.id));
+    
+    listaMensajes.innerHTML = mensajes.map(mensaje => `
+        <div class="mensaje-card" style="${!mensaje.leido ? 'border-left: 4px solid #3b82f6;' : ''}">
+            <div class="mensaje-header">
+                <div class="mensaje-id">MSG-${mensaje.id.substr(-6)}</div>
+                <div class="mensaje-fecha">${mensaje.fecha}</div>
+            </div>
+            <div class="mensaje-cliente">
+                👤 ${mensaje.nombre} (${mensaje.email})
+            </div>
+            <div class="mensaje-contenido">
+                <div class="mensaje-asunto">
+                    📌 ${mensaje.asunto}
+                </div>
+                <div class="mensaje-texto">
+                    ${mensaje.mensaje}
+                </div>
+            </div>
+            <div class="acciones-mensaje">
+                ${!mensaje.leido ? `
+                    <button class="btn-accion btn-leido" onclick="marcarMensajeLeido('${mensaje.id}')">
+                        ✅ Marcar como leído
+                    </button>
+                ` : ''}
+                <button class="btn-accion btn-cancelar" onclick="eliminarMensaje('${mensaje.id}')">
+                    🗑️ Eliminar
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function marcarPedidoCompletado(pedidoId) {
+    const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+    const pedido = historial.find(p => p.pedido_id === pedidoId);
+    
+    if (pedido) {
+        pedido.estado = 'completado';
+        pedido.fecha_completado = new Date().toLocaleString('es-MX');
+        localStorage.setItem('historialPedidos', JSON.stringify(historial));
+        cargarPanelAdmin();
+        alert(`Pedido ${pedidoId} marcado como completado`);
+    }
+}
+
+function cancelarPedido(pedidoId) {
+    if (confirm('¿Estás seguro de que quieres cancelar este pedido?')) {
+        const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+        const pedidosFiltrados = historial.filter(p => p.pedido_id !== pedidoId);
+        localStorage.setItem('historialPedidos', JSON.stringify(pedidosFiltrados));
+        cargarPanelAdmin();
+        alert(`Pedido ${pedidoId} cancelado`);
+    }
+}
+
+function marcarMensajeLeido(mensajeId) {
+    const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+    const mensaje = mensajes.find(m => m.id === mensajeId);
+    
+    if (mensaje) {
+        mensaje.leido = true;
+        localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+        cargarPanelAdmin();
+    }
+}
+
+function eliminarMensaje(mensajeId) {
+    if (confirm('¿Estás seguro de que quieres eliminar este mensaje?')) {
+        const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+        const mensajesFiltrados = mensajes.filter(m => m.id !== mensajeId);
+        localStorage.setItem('mensajesContacto', JSON.stringify(mensajesFiltrados));
+        cargarPanelAdmin();
+        alert('Mensaje eliminado');
+    }
+}
+
+function exportarPedidos() {
+    const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+    if (historial.length === 0) {
+        alert('No hay pedidos para exportar');
+        return;
+    }
+    
+    let csv = 'ID Pedido,Fecha,Cliente,Email,Productos,Subtotal,Envío,Total,Estado\n';
+    
+    historial.forEach(pedido => {
+        const productosStr = pedido.items.map(item => 
+            `${item.nombre} x${item.cantidad}`
+        ).join('; ');
+        
+        csv += `"${pedido.pedido_id}","${pedido.fecha_completa}","${pedido.nombre_usuario}","${pedido.usuario}","${productosStr}",${pedido.subtotal},${pedido.envio},${pedido.total},"${pedido.estado}"\n`;
+    });
+    
+    descargarCSV(csv, 'reporte_pedidos_tzoma.csv');
+    alert('Reporte de pedidos exportado exitosamente');
+}
+
+function exportarProductos() {
+    let csv = 'ID Producto,Nombre,Descripción,Precio\n';
+    
+    productos.forEach(producto => {
+        csv += `"${producto.id}","${producto.nombre}","${producto.descripcion}",${producto.precio}\n`;
+    });
+    
+    descargarCSV(csv, 'inventario_tzoma.csv');
+    alert('Inventario de productos exportado exitosamente');
+}
+
+function exportarMensajes() {
+    const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+    if (mensajes.length === 0) {
+        alert('No hay mensajes para exportar');
+        return;
+    }
+    
+    let csv = 'ID Mensaje,Fecha,Nombre,Email,Asunto,Mensaje,Leído\n';
+    
+    mensajes.forEach(mensaje => {
+        csv += `"${mensaje.id}","${mensaje.fecha}","${mensaje.nombre}","${mensaje.email}","${mensaje.asunto}","${mensaje.mensaje.replace(/"/g, '""')}","${mensaje.leido ? 'Sí' : 'No'}"\n`;
+    });
+    
+    descargarCSV(csv, 'mensajes_contacto_tzoma.csv');
+    alert('Mensajes de contacto exportados exitosamente');
+}
+
+function descargarCSV(csv, filename) {
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Actualizar cada 30 segundos para ver pedidos y mensajes nuevos
+setInterval(cargarPanelAdmin, 30000);
+</script>
+</body>
+</html>

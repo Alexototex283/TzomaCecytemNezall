@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto - Tzoma</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      z-index: 9999;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(100vh) translateX(30px); }
+    }
+    
+    /* Nuevos estilos para la página de contacto */
+    .contacto-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .contacto-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .contacto-header h2 {
+        color: var(--dorado);
+        font-family: 'Cinzel', serif;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .contacto-header p {
+        color: #ccc;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .contacto-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    
+    .redes-sociales {
+        background: var(--gris-oscuro);
+        border-radius: 15px;
+        padding: 2rem;
+        border: 1px solid rgba(212,175,55,0.1);
+    }
+    
+    .redes-titulo {
+        color: var(--dorado);
+        margin-bottom: 2rem;
+        font-family: 'Cinzel', serif;
+        text-align: center;
+    }
+    
+    .redes-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /* Cambiado a 3 columnas */
+        gap: 1.5rem;
+    }
+    
+    .red-social {
+        background: rgba(212,175,55,0.1);
+        border-radius: 10px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: 0.3s;
+        border: 1px solid rgba(212,175,55,0.2);
+    }
+    
+    .red-social:hover {
+        transform: translateY(-5px);
+        background: rgba(212,175,55,0.2);
+    }
+    
+    .red-social-icono {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .red-social h3 {
+        color: var(--dorado);
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .red-social p {
+        color: #ccc;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .red-social a {
+        color: var(--dorado);
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--dorado);
+        border-radius: 20px;
+        transition: 0.3s;
+    }
+    
+    .red-social a:hover {
+        background: var(--dorado);
+        color: var(--negro);
+    }
+    
+    .formulario-contacto {
+        background: var(--gris-oscuro);
+        border-radius: 15px;
+        padding: 2rem;
+        border: 1px solid rgba(212,175,55,0.1);
+    }
+    
+    .formulario-titulo {
+        color: var(--dorado);
+        margin-bottom: 2rem;
+        font-family: 'Cinzel', serif;
+        text-align: center;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+        display: block;
+        color: var(--blanco);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #333;
+        border-radius: 8px;
+        background: #1a1a1a;
+        color: var(--blanco);
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .form-group textarea {
+        height: 120px;
+        resize: vertical;
+    }
+    
+    .btn-enviar {
+        background: var(--dorado);
+        color: var(--negro);
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+        font-size: 1rem;
+    }
+    
+    .btn-enviar:hover {
+        background: var(--dorado-brillo);
+    }
+    
+    .info-contacto {
+        margin-top: 3rem;
+        text-align: center;
+    }
+    
+    .info-contacto h3 {
+        color: var(--dorado);
+        margin-bottom: 1rem;
+        font-family: 'Cinzel', serif;
+    }
+    
+    .info-contacto p {
+        color: #ccc;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* BANNER LATERAL DERECHO */
+    .banner-lateral {
+        position: fixed;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        width: 140px;
+        background: var(--gris-oscuro);
+        border: 2px solid var(--dorado);
+        border-radius: 12px;
+        padding: 1rem;
+        z-index: 900;
+        box-shadow: 0 5px 20px rgba(212,175,55,0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .banner-lateral:hover {
+        transform: translateY(-50%) scale(1.05);
+    }
+    
+    .banner-producto {
+        text-align: center;
+    }
+    
+    .banner-badge {
+        background: var(--dorado);
+        color: var(--negro);
+        padding: 0.3rem 0.6rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.8rem;
+    }
+    
+    .banner-producto img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 0.8rem;
+        border: 1px solid rgba(212,175,55,0.3);
+    }
+    
+    .banner-producto h4 {
+        color: var(--dorado);
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+        font-family: 'Cinzel', serif;
+        line-height: 1.2;
+    }
+    
+    .banner-precio {
+        margin-bottom: 0.8rem;
+    }
+    
+    .precio-actual {
+        color: var(--blanco);
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+    
+    .btn-banner {
+        background: var(--dorado);
+        color: var(--negro);
+        border: none;
+        padding: 0.5rem 0.8rem;
+        border-radius: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        font-size: 0.7rem;
+        transition: 0.3s;
+    }
+    
+    .btn-banner:hover {
+        background: var(--dorado-brillo);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .banner-lateral {
+            display: none;
+        }
+        
+        .contacto-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .redes-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .redes-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">Tzoma</div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contactos.html" class="active">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="auth-item"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- BANNER LATERAL DERECHO -->
+<div class="banner-lateral">
+    <div class="banner-producto">
+        <span class="banner-badge">conocelo</span>
+        <img src="cecyP.jpeg" alt="Mezcal Artesanal Tzoma" onerror="this.src='placeholder.jpg'">
+        <h4>cecyto</h4>
+        <div class="banner-precio">
+            <span class="precio-actual"></span>
+        </div>
+        <button class="btn-banner" onclick="agregarAlCarrito(1)">Cecytem Neza ll </button>
+    </div>
+</div>
+
+<section class="contacto">
+    <div class="contacto-container">
+        <div class="contacto-header">
+            <h2>Conéctate con Tzoma</h2>
+            <p>Síguenos en nuestras redes sociales y mantente al día con nuestras novedades</p>
+        </div>
+        
+        <div class="contacto-content">
+            <div class="redes-sociales">
+                <h3 class="redes-titulo">Nuestras Redes Sociales</h3>
+                <div class="redes-grid">
+                    <div class="red-social">
+                        <div class="red-social-icono"></div>
+                        <h3>Facebook</h3>
+                        <p>Síguenos para noticias y eventos</p>
+                        <a href="https://facebook.com/tzoma" target="_blank">Seguir</a>
+                    </div>
+                    
+                    <div class="red-social">
+                        <div class="red-social-icono"></div>
+                        <h3>Instagram</h3>
+                        <p>Descubre nuestros productos</p>
+                        <a href="https://instagram.com/tzoma" target="_blank">Seguir</a>
+                    </div>
+                    
+                    <div class="red-social">
+                        <div class="red-social-icono"></div>
+                        <h3>Twitter</h3>
+                        <p>Únete a la conversación</p>
+                        <a href="https://twitter.com/tzoma" target="_blank">Seguir</a>
+                    </div>
+                </div>
+                
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <p> info@tzoma.com</p>
+                    <p> +52 55 1234 5678</p>
+                    <p> Estado de Mexico, Nezahualcoyotl</p>
+                </div>
+            </div>
+            
+            <div class="formulario-contacto">
+                <h3 class="formulario-titulo">Envía un Mensaje</h3>
+                <form class="contacto-form" id="formulario-contacto">
+                    <div class="form-group">
+                        <label>Nombre:</label>
+                        <input type="text" id="nombre-contacto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Correo electrónico:</label>
+                        <input type="email" id="email-contacto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Asunto:</label>
+                        <select id="asunto-contacto" required>
+                            <option value="">Selecciona un asunto</option>
+                            <option value="consulta">Consulta sobre productos</option>
+                            <option value="pedido">Información sobre pedidos</option>
+                            <option value="sugerencia">Sugerencia</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Mensaje:</label>
+                        <textarea id="mensaje-contacto" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="https://facebook.com/tzoma" target="_blank" class="social-link">Facebook</a>
+            <a href="https://instagram.com/tzoma" target="_blank" class="social-link">Instagram</a>
+            <a href="https://twitter.com/tzoma" target="_blank" class="social-link">Twitter</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<!-- ====== IMPORTACIÓN DE SCRIPTS NECESARIOS ====== -->
+<script src="auth.js"></script>
+<script src="carrito.js"></script>
+
+<script>
+// Inicializar sesión cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Inicializar sistema de autenticación
+    if (typeof inicializarSesionGlobal === 'function') {
+        inicializarSesionGlobal();
+    }
+    
+    // 2. Función para agregar al carrito desde el banner
+    window.agregarAlCarritoDesdeBanner = function(idProducto) {
+        if (typeof window.agregarAlCarrito === 'function') {
+            window.agregarAlCarrito(idProducto);
+        } else {
+            // Fallback si no está cargado carrito.js
+            alert('Producto agregado al carrito (ID: ' + idProducto + ')');
+        }
+    }
+
+    // 3. Función para guardar mensaje de contacto
+    function guardarMensajeContacto(mensaje) {
+        try {
+            const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+            mensajes.unshift({
+                id: Date.now().toString(),
+                fecha: new Date().toLocaleString('es-MX'),
+                ...mensaje
+            });
+            
+            // Mantener solo los últimos 50 mensajes
+            if (mensajes.length > 50) {
+                mensajes.pop();
+            }
+            
+            localStorage.setItem('mensajesContacto', JSON.stringify(mensajes));
+            return true;
+        } catch (error) {
+            console.error('Error al guardar mensaje:', error);
+            return false;
+        }
+    }
+
+    // 4. Manejar envío del formulario de contacto
+    const formularioContacto = document.getElementById('formulario-contacto');
+    
+    if (formularioContacto) {
+        formularioContacto.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre-contacto').value.trim();
+            const email = document.getElementById('email-contacto').value.trim();
+            const asunto = document.getElementById('asunto-contacto').value;
+            const mensaje = document.getElementById('mensaje-contacto').value.trim();
+            
+            // Validaciones básicas
+            if (!nombre || !email || !asunto || !mensaje) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, ingresa un correo electrónico válido');
+                return;
+            }
+            
+            // Guardar mensaje
+            const mensajeGuardado = guardarMensajeContacto({
+                nombre: nombre,
+                email: email,
+                asunto: asunto,
+                mensaje: mensaje
+            });
+            
+            if (mensajeGuardado) {
+                alert('Mensaje enviado correctamente. Te contactaremos pronto.');
+                formularioContacto.reset();
+            } else {
+                alert('Error al enviar el mensaje. Inténtalo de nuevo.');
+            }
+        });
+    }
+    
+    // 5. Corregir el onclick del botón del banner
+    const btnBanner = document.querySelector('.btn-banner');
+    if (btnBanner) {
+        btnBanner.setAttribute('onclick', 'agregarAlCarritoDesdeBanner(1)');
+    }
+    
+    // 6. Efecto de nieve
+    const numFlakes = 50;
+    const colors = ['#FFF', '#CCF', '#AAF'];
+    for (let i = 0; i < numFlakes; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * window.innerWidth + 'px';
+        flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        flake.style.opacity = Math.random();
+        flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(flake);
+    }
+});
+
+// Función global para el botón del banner (llamada desde HTML)
+function agregarAlCarrito(idProducto) {
+    if (typeof window.agregarAlCarritoDesdeBanner === 'function') {
+        window.agregarAlCarritoDesdeBanner(idProducto);
+    } else {
+        alert('Producto agregado al carrito (ID: ' + idProducto + ')');
+    }
+}
+</script>
+
+</body>
+</html>

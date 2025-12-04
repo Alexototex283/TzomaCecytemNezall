@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos - Tzoma</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    /* Estilos para nieve */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      z-index: 9999;
+      user-select: none;
+      pointer-events: none;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(100vh) translateX(30px); }
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        padding-top: 50px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-contenido {
+        background-color: #0f0f0f;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 900px;
+        position: relative;
+    }
+
+    .cerrar-modal {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    </style>
+</head>
+<body>
+<!-- PROTECCIÓN DE EDAD - BLOQUEO COMPLETO -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const accesoBloqueado = localStorage.getItem('accesoBloqueado');
+    
+    if (accesoBloqueado === 'true') {
+        // Redirigir al index para mostrar página bloqueada
+        window.location.href = 'index.html';
+        return;
+    }
+});
+</script>
+
+<header class="header">
+    <div class="logo">Tzoma</div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html" class="active">Productos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="auth-item"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="productos">
+    <div class="productos-header">
+        <h2>Nuestros Productos</h2>
+        <p class="productos-subtitle">Descubre la auténtica esencia del mezcal artesanal mexicano</p>
+        
+        <div class="filtros">
+            <button class="filtro-btn active" data-categoria="todos">Todos</button>
+            <button class="filtro-btn" data-categoria="artesanal">Artesanal</button>
+            <button class="filtro-btn" data-categoria="tradicional">Tradicional</button>
+            <button class="filtro-btn" data-categoria="premium">Premium</button>
+        </div>
+    </div>
+    
+    <div class="productos-container">
+        <!-- Producto 1 -->
+        <div class="producto" data-id="1" data-categoria="artesanal">
+            <div class="producto-badge">Más Vendido</div>
+            <div class="producto-imagen">
+                <img src="mezart.webp" alt="Mezcal Artesanal">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal Artesanal</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="rating-text">(128)</span>
+                </div>
+                <p>Elaborado con agave espadín, proceso 100% artesanal con sabores ahumados y terrosos.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">40% Vol.</span>
+                    <span class="caracteristica">750ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$450 MXN</span>
+                    <span class="precio-original">$520 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="producto" data-id="2" data-categoria="tradicional">
+            <div class="producto-imagen">
+                <img src="maguey.jpg" alt="Mezcal de maguey">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal de maguey</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella medio">★</span>
+                    <span class="rating-text">(94)</span>
+                </div>
+                <p>Mezcal tradicional con maguey, aportando un sabor único y auténtico.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">38% Vol.</span>
+                    <span class="caracteristica">750ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$520 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto" data-id="3" data-categoria="premium">
+            <div class="producto-badge destacado">Destacado</div>
+            <div class="producto-imagen">
+                <img src="añejo.jpg" alt="Mezcal Añejo">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal Añejo</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="rating-text">(76)</span>
+                </div>
+                <p>Envejecido en barricas de roble por 12 meses, con sabor suave y complejo.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">42% Vol.</span>
+                    <span class="caracteristica">750ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$680 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto" data-id="4" data-categoria="artesanal">
+            <div class="producto-imagen">
+                <img src="joven.jpg" alt="Mezcal Joven">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal Joven</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="rating-text">(112)</span>
+                </div>
+                <p>Mezcal sin añejamiento que conserva el sabor puro y vibrante del agave.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">40% Vol.</span>
+                    <span class="caracteristica">750ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$380 MXN</span>
+                    <span class="precio-original">$450 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="producto" data-id="5" data-categoria="premium">
+            <div class="producto-badge exclusivo">Exclusivo</div>
+            <div class="producto-imagen">
+                <img src="mango.jpg" alt="Mezcal de mango">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal de mango</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="rating-text">(58)</span>
+                </div>
+                <p>Destilado con frutas de mango, ofreciendo un sabor excepcional y único.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">45% Vol.</span>
+                    <span class="caracteristica">700ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$850 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+
+        <!-- Producto 6 -->
+        <div class="producto" data-id="6" data-categoria="tradicional">
+            <div class="producto-imagen">
+                <img src="alacran.jpg" alt="Mezcal alacran">
+                <div class="producto-overlay">
+                    <button class="btn-detalles">Ver Detalles</button>
+                </div>
+            </div>
+            <div class="producto-info">
+                <h3>Mezcal alacran</h3>
+                <div class="producto-rating">
+                    <span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span>
+                    <span class="estrella">★</span><span class="estrella medio">★</span>
+                    <span class="rating-text">(87)</span>
+                </div>
+                <p>Mezcal fuerte con notas de alacran, con una textura inigualable.</p>
+                <div class="producto-caracteristicas">
+                    <span class="caracteristica">35% Vol.</span>
+                    <span class="caracteristica">750ml</span>
+                </div>
+                <div class="producto-precio">
+                    <span class="precio">$550 MXN</span>
+                </div>
+                <button class="btn agregar-carrito">
+                    <span class="btn-icon"></span> Agregar al carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalles del producto -->
+    <div id="modal-producto" class="modal">
+        <div class="modal-contenido" data-producto-id="">
+            <span class="cerrar-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-imagen">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modal-titulo"></h3>
+                    <div class="modal-rating" id="modal-rating"></div>
+                    <p id="modal-descripcion"></p>
+                    <div class="modal-caracteristicas" id="modal-caracteristicas"></div>
+                    <div class="modal-precio">
+                        <span class="precio" id="modal-precio"></span>
+                    </div>
+                    <div class="modal-acciones">
+                        <button class="btn agregar-carrito-modal">
+                            <span class="btn-icon"></span> Agregar al carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">WhatsApp</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<script src="auth.js"></script>
+<script src="carrito.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filtroBtns = document.querySelectorAll('.filtro-btn');
+    const productos = document.querySelectorAll('.producto');
+
+    filtroBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filtroBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const categoria = this.getAttribute('data-categoria');
+            productos.forEach(p => {
+                p.style.display = (categoria === 'todos' || p.getAttribute('data-categoria') === categoria) ? 'block' : 'none';
+            });
+        });
+    });
+
+    // Modal
+    const modal = document.getElementById('modal-producto');
+    const btnDetalles = document.querySelectorAll('.btn-detalles');
+    const cerrarModal = document.querySelector('.cerrar-modal');
+    const modalContenido = modal.querySelector('.modal-contenido');
+
+    btnDetalles.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const producto = this.closest('.producto');
+            const id = producto.getAttribute('data-id');
+            modalContenido.setAttribute('data-producto-id', id);
+
+            document.getElementById('modal-titulo').textContent = producto.querySelector('h3').textContent;
+            document.getElementById('modal-descripcion').textContent = producto.querySelector('p').textContent;
+            document.getElementById('modal-precio').textContent = producto.querySelector('.precio').textContent;
+            document.getElementById('modal-img').src = producto.querySelector('img').src;
+            document.getElementById('modal-rating').innerHTML = producto.querySelector('.producto-rating').innerHTML;
+            document.getElementById('modal-caracteristicas').innerHTML = producto.querySelector('.producto-caracteristicas').innerHTML;
+
+            modal.style.display = 'block';
+        });
+    });
+
+    cerrarModal.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // Agregar al carrito desde modal
+    document.querySelector('.agregar-carrito-modal').addEventListener('click', function() {
+        const productoId = parseInt(modalContenido.getAttribute('data-producto-id'));
+        if (productoId) {
+            agregarAlCarrito(productoId);
+            modal.style.display = 'none';
+        }
+    });
+
+    // Nieve navideña
+    const numFlakes = 50;
+    const colors = ['#FFF', '#CCF', '#AAF'];
+    for (let i = 0; i < numFlakes; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '❄';
+        flake.style.left = Math.random() * window.innerWidth + 'px';
+        flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        flake.style.opacity = Math.random();
+        flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+        document.body.appendChild(flake);
+    }
+});
+</script>
+</body>
+</html>

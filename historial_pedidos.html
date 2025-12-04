@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Pedidos - Tzoma</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .historial-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .historial-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    
+    .historial-header h2 {
+        color: var(--dorado);
+        font-family: 'Cinzel', serif;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .pedido-card {
+        background: var(--gris-oscuro);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(212,175,55,0.1);
+    }
+    
+    .pedido-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .pedido-id {
+        color: var(--dorado);
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+    
+    .pedido-fecha {
+        color: #ccc;
+        font-size: 0.9rem;
+    }
+    
+    .pedido-estado {
+        background: var(--dorado);
+        color: var(--negro);
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .pedido-total {
+        text-align: right;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--dorado);
+        margin-top: 1rem;
+    }
+    
+    .historial-vacio {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #ccc;
+    }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">Tzoma</div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="contactos.html">Contacto</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+            <li id="auth-item"><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="historial">
+    <div class="historial-container">
+        <div class="historial-header">
+            <h2>Mis Pedidos</h2>
+            <p>Historial de tus compras en Tzoma</p>
+        </div>
+        
+        <div id="historial-contenido"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">WhatsApp</a>
+        </div>
+        <p>Síguenos en nuestras redes sociales</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const historial = JSON.parse(localStorage.getItem('historialPedidos')) || [];
+    const contenido = document.getElementById('historial-contenido');
+    
+    if (historial.length === 0) {
+        contenido.innerHTML = `
+            <div class="historial-vacio">
+                <h3>No tienes pedidos aún</h3>
+                <p>Realiza tu primera compra para ver tu historial aquí.</p>
+                <a href="productos.html" class="btn">Explorar Productos</a>
+            </div>
+        `;
+    } else {
+        contenido.innerHTML = historial.map(pedido => `
+            <div class="pedido-card">
+                <div class="pedido-header">
+                    <div class="pedido-id">${pedido.pedido_id}</div>
+                    <div class="pedido-fecha">${new Date(pedido.fechaCompleta).toLocaleDateString()}</div>
+                    <div class="pedido-estado">Completado</div>
+                </div>
+                <div class="pedido-total">Total: $${pedido.total} MXN</div>
+            </div>
+        `).join('');
+    }
+});
+</script>
+</body>
+</html>
