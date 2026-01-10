@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Login - Tzoma</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Nieve -->
+    <!-- Corazones -->
     <style>
     .snowflake {
       position: fixed;
@@ -22,34 +22,6 @@
     @keyframes fall {
       0% { transform: translateY(0) translateX(0); }
       100% { transform: translateY(100vh) translateX(30px); }
-    }
-    
-    .admin-access {
-        margin-top: 2rem;
-        padding: 1rem;
-        background: rgba(212,175,55,0.1);
-        border-radius: 10px;
-        text-align: center;
-        border: 1px solid rgba(212,175,55,0.2);
-    }
-    
-    .admin-access p {
-        color: #ccc;
-        margin-bottom: 0.5rem;
-        font-size: 0.9rem;
-    }
-    
-    .admin-credentials {
-        color: var(--dorado);
-        font-size: 0.8rem;
-        background: rgba(0,0,0,0.3);
-        padding: 0.8rem;
-        border-radius: 8px;
-        margin-top: 0.5rem;
-    }
-    
-    .admin-credentials strong {
-        color: var(--dorado-brillo);
     }
     
     /* BANNER LATERAL DERECHO */
@@ -157,7 +129,7 @@
 <div class="banner-lateral">
     <div class="banner-producto">
         <span class="banner-badge">conocelo</span>
-        <img src="cecyP2.jpeg" alt="cecyto " onerror="this.src='placeholder.jpg'">
+        <img src="img/cecyP2.jpeg" alt="cecyto " onerror="this.src='img/placeholder.jpg'">
         <h4>cecyto</h4>
         <div class="banner-precio">
             <span class="precio-actual"></span>
@@ -195,7 +167,7 @@
     </div>
 </footer>
 
-<script src="auth.js"></script>
+<script src="js/auth.js"></script>
 
 <script>
 // Función para agregar al carrito desde el banner
@@ -208,10 +180,10 @@ function agregarAlCarrito(idProducto) {
     }
 }
 
-<script>
+// Corazones del Día del Amor y la Amistad
 document.addEventListener('DOMContentLoaded', () => {
-    const numHearts = 50;
-    const colors = ['#FF6B9D', '#FF4081', '#E91E63', '#C2185B', '#FF4081'];
+    const numHearts = 45;
+    const colors = ['#FF6B9D', '#FF4081', '#E91E63', '#C2185B'];
     const heartSymbols = ['❤️', '💖', '💘', '💝', '💗', '💓', '💞', '💕'];
     
     for (let i = 0; i < numHearts; i++) {
@@ -219,19 +191,16 @@ document.addEventListener('DOMContentLoaded', () => {
         heart.classList.add('snowflake');
         heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
         heart.style.left = Math.random() * window.innerWidth + 'px';
-        heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
-        heart.style.opacity = Math.random() * 0.8 + 0.2;
-        heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        heart.style.fontSize = (Math.random() * 16 + 12) + 'px';
+        heart.style.opacity = Math.random() * 0.7 + 0.3;
+        heart.style.animationDuration = (Math.random() * 6 + 4) + 's';
         heart.style.color = colors[Math.floor(Math.random() * colors.length)];
         heart.style.zIndex = '9999';
         heart.style.pointerEvents = 'none';
         document.body.appendChild(heart);
     }
-</script>
 });
 </script>
 
 </body>
-
 </html>
-
