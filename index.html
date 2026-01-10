@@ -9,7 +9,7 @@
 
 <header class="header">
      <div class="logo">
-        <img src="logo2mx.jpeg" class="logo-icono" alt="Icono Tzoma">
+        <img src="img/logo2mx.jpeg" class="logo-icono" alt="Icono Tzoma">
         Tzoma
     </div>
     <nav class="navbar">
@@ -26,7 +26,7 @@
 <section class="hero">
     <div class="hero-content">
         <h1 id="bienvenida-titulo">Bienvenido a Tzoma</h1>
-        <img src="logotz.jpeg" alt="Mezcal Tzoma" class="hero-image">
+        <img src="img/logotz.jpeg" alt="Mezcal Tzoma" class="hero-image">
         <a href="productos.html" class="btn">Ver productos</a>
     </div>
 </section>
@@ -74,7 +74,7 @@
 </div>
 
 <!-- ====== IMPORTACIÓN DE AUTH.JS ====== -->
-<script src="auth.js"></script>
+<script src="js/auth.js"></script>
 
 <script>
 // Sistema de Verificación de Edad - BLOQUEO COMPLETO
@@ -244,29 +244,35 @@ estilo.textContent = `
 document.head.appendChild(estilo);
 </script>
 
-<!-- ❄ EFECTO DE NIEVE -->
+<!-- ❤️ EFECTO DE CORAZONES PARA DÍA DEL AMOR Y LA AMISTAD -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-    const snowContainer = document.createElement("div");
-    document.body.appendChild(snowContainer);
+    const heartContainer = document.createElement("div");
+    document.body.appendChild(heartContainer);
+    
+    const heartSymbols = ['❤️', '💖', '💘', '💝', '💗', '💓', '💞', '💕'];
+    const colors = ['#FF6B9D', '#FF4081', '#E91E63', '#C2185B'];
 
-    function createSnowflake() {
-        const snowflake = document.createElement("div");
-        snowflake.classList.add("snowflake");
-        snowflake.textContent = "❄";
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("snowflake");
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        
+        const size = Math.random() * 12 + 10;
+        heart.style.fontSize = size + "px";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = Math.random() * 6 + 4 + "s";
+        heart.style.opacity = Math.random() * 0.7 + 0.3;
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.zIndex = "9999";
+        heart.style.pointerEvents = "none";
 
-        const size = Math.random() * 14 + 8;
-        snowflake.style.fontSize = size + "px";
-        snowflake.style.left = Math.random() * window.innerWidth + "px";
-        snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
-        snowflake.style.opacity = Math.random() * 0.8 + 0.3;
+        heartContainer.appendChild(heart);
 
-        snowContainer.appendChild(snowflake);
-
-        setTimeout(() => snowflake.remove(), 10000);
+        setTimeout(() => heart.remove(), 10000);
     }
 
-    setInterval(createSnowflake, 120);
+    setInterval(createHeart, 150);
 });
 </script>
 
