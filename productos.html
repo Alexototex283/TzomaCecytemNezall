@@ -370,21 +370,26 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Nieve navideña
-    const numFlakes = 50;
-    const colors = ['#FFF', '#CCF', '#AAF'];
-    for (let i = 0; i < numFlakes; i++) {
-        const flake = document.createElement('div');
-        flake.classList.add('snowflake');
-        flake.textContent = '❄';
-        flake.style.left = Math.random() * window.innerWidth + 'px';
-        flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
-        flake.style.opacity = Math.random();
-        flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
-        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
-        document.body.appendChild(flake);
+        // Corazones del Día del Amor y la Amistad
+    const numHearts = 40;
+    const colors = ['#FF6B9D', '#FF4081', '#E91E63', '#C2185B'];
+    const heartSymbols = ['❤️', '💖', '💘', '💝', '💗', '💓', '💞', '💕'];
+    
+    for (let i = 0; i < numHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('snowflake');
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+        heart.style.opacity = Math.random() * 0.7 + 0.3;
+        heart.style.animationDuration = (Math.random() * 7 + 5) + 's';
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.zIndex = '9999';
+        heart.style.pointerEvents = 'none';
+        document.body.appendChild(heart);
     }
-});
+</script>
 </script>
 </body>
+
 </html>
