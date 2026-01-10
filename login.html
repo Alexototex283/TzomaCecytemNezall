@@ -181,18 +181,6 @@
     <div class="registro-link">
         ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
     </div>
-    
-    <!-- Sección de acceso administrador -->
-    <div class="admin-access">
-        <p>🔧 Acceso Administrador:</p>
-        <div class="admin-credentials">
-            <strong>Email:</strong> admin@tzoma.com<br>
-            <strong>Contraseña:</strong> admin123
-        </div>
-        <p style="color: #999; font-size: 0.7rem; margin-top: 0.5rem;">
-            El acceso como administrador te permitirá gestionar pedidos y ver estadísticas
-        </p>
-    </div>
 </section>
 
 <footer>
@@ -220,23 +208,30 @@ function agregarAlCarrito(idProducto) {
     }
 }
 
-// Nieve JS
+<script>
 document.addEventListener('DOMContentLoaded', () => {
-    const numFlakes = 50;
-    const colors = ['#FFF', '#CCF', '#AAF'];
-    for (let i = 0; i < numFlakes; i++) {
-        const flake = document.createElement('div');
-        flake.classList.add('snowflake');
-        flake.textContent = '❄';
-        flake.style.left = Math.random() * window.innerWidth + 'px';
-        flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
-        flake.style.opacity = Math.random();
-        flake.style.animationDuration = (Math.random() * 5 + 5) + 's';
-        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
-        document.body.appendChild(flake);
+    const numHearts = 50;
+    const colors = ['#FF6B9D', '#FF4081', '#E91E63', '#C2185B', '#FF4081'];
+    const heartSymbols = ['❤️', '💖', '💘', '💝', '💗', '💓', '💞', '💕'];
+    
+    for (let i = 0; i < numHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('snowflake');
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+        heart.style.opacity = Math.random() * 0.8 + 0.2;
+        heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        heart.style.zIndex = '9999';
+        heart.style.pointerEvents = 'none';
+        document.body.appendChild(heart);
     }
+});
+</script>
 });
 </script>
 
 </body>
+
 </html>
